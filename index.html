@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Shift Ledger | Fictional shift handoff</title><link rel="stylesheet" href="./styles.css"><script defer src="./handoff.js"></script><script defer src="./interface.js"></script></head>
+<body><header><div class="shell bar"><span class="brand"><span class="symbol" aria-hidden="true">≋</span> Shift Ledger</span><span class="status">PORTFOLIO DEMO</span></div></header>
+<main class="shell"><p class="kicker">MAINTENANCE / SHIFT CHANGE</p><h1>Pass the work.<br><span>Keep the facts.</span></h1><p class="intro">A handoff is not a closeout. See what changed, who owns the next step, and what is still on hold.</p>
+<div class="strip"><strong>DAY → NIGHT</strong><span>Fictional work orders only</span><span>No plant connection</span></div>
+<h2>Handoff board</h2><p class="sub">Select a work order to see the evidence and record a readback.</p>
+<div class="grid"><nav id="cards" aria-label="Fictional work orders"></nav><section class="panel" aria-label="Selected work order"><div id="detail"></div>
+<div class="actions"><button id="receipt" type="button">Record receipt only</button><button id="accept" type="button" class="accent">Accept next step</button></div><p id="notice" role="status" aria-live="polite"></p></section></div>
+<section class="block"><h2>Readback log</h2><p class="sub">This tab records the demo receiver’s choice. Receipt is not ownership. Refresh starts a new session.</p><ol id="log"></ol></section>
+<section class="block"><h2>Take the handoff with you</h2><p class="sub">The crew brief is built by rules. The optional AI prompt contains these same fictional facts and guardrails. This demo does not call an AI model.</p><div class="actions"><button id="brief" type="button">Build crew brief</button><button id="prompt" type="button">Build AI prompt</button><button id="export" type="button">Download readback log</button></div><pre id="output" tabindex="0" aria-live="polite" hidden></pre></section>
+</main><footer class="shell">SHIFT LEDGER &nbsp; / &nbsp; FICTIONAL DEMONSTRATION</footer></body></html>
