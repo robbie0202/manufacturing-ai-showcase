@@ -6,7 +6,9 @@
 
 ## Try it
 
-Download the repository, unzip it and open **index.html** in your browser. No account, package install or API key is needed.
+[Try Shift Ledger](https://robbie0202.github.io/manufacturing-ai-showcase/) in your browser. No account, package install or API key is needed.
+
+To run it offline, download the repository, unzip it and open **index.html**.
 
 1. Select **DEMO-101 · Carton sealer**. Record **receipt only**. The receiver has seen the note, but the next step is not accepted. Select **Accept next step** to record that the named role has taken it.
 2. Select **DEMO-102 · Label printer**. There is no named owner. You can record receipt; you cannot accept the work on behalf of someone who was never assigned.
