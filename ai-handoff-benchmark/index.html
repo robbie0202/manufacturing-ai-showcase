@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Maintenance handoff | AI benchmark review</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; color: #182820; background: #f3f3ec; font: 1rem/1.5 "Segoe UI", Arial, sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 18px; }
+  header { background: #132d23; color: #f6f8ee; border-top: 5px solid #c4dd84; }
+  .hero { padding-top: 22px; padding-bottom: 23px; }
+  .eyebrow { color: #c4dd84; margin: 0 0 6px; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  h1, h2, h3, p { margin-top: 0; }
+  h1 { margin-bottom: 7px; font-size: 1.95rem; line-height: 1.08; letter-spacing: -.035em; }
+  .purpose { max-width: 39rem; margin-bottom: 15px; color: #eef1e4; }
+  .score { display: flex; align-items: center; padding-top: 12px; border-top: 1px solid #587565; }
+  .score strong { margin-right: 12px; color: #d9ecaa; font-size: 2rem; font-variant-numeric: tabular-nums; line-height: 1; }
+  .score p { margin: 0; font-size: .83rem; line-height: 1.4; }
+  .score span { display: block; }
+  main { padding-top: 16px !important; padding-bottom: 22px !important; }
+  .selector { margin-bottom: 16px; }
+  label { display: block; margin-bottom: 4px; font-size: .82rem; font-weight: 700; }
+  select { width: 100%; min-height: 46px; padding: 7px 9px; border: 1px solid #687a68; border-radius: 6px; background: #fff; color: #182820; font: inherit; }
+  .featured { display: flex; flex-wrap: wrap; align-items: center; margin-top: 5px; color: #40574a; font-size: .82rem; }
+  .featured a { display: inline-block; min-width: 44px; margin-left: 8px; padding: 10px 5px; text-align: center; color: #235140; font-weight: 700; }
+  a:focus, select:focus { outline: 3px solid #346856; outline-offset: 3px; }
+  .case { margin-bottom: 15px; border: 1px solid #aebbb0; border-radius: 9px; background: #fff; }
+  h2 { margin: 0; padding: 11px 13px; border-bottom: 1px solid #aebbb0; background: #e5eadc; border-radius: 8px 8px 0 0; font-size: 1.095rem; line-height: 1.3; }
+  .case-id, .note-id, .evidence-ids { font-family: "Consolas", "Courier New", monospace; }
+  .case-id { margin-right: 5px; color: #345848; font-size: .9em; }
+  .notes, .answer { min-width: 0; padding: 12px 13px; }
+  h3 { margin-bottom: 7px; color: #244b3b; font-size: .79rem; letter-spacing: .07em; text-transform: uppercase; }
+  .note-list { margin: 0; padding: 0; list-style: none; }
+  .note-list li { display: flex; align-items: baseline; padding: 5px 0; }
+  .note-list li + li { border-top: 1px solid #e0e6dc; }
+  .note-id { flex: 0 0 2rem; margin-right: 7px; color: #43564d; text-align: center; font-size: .78rem; border: 1px solid #ccd7cd; border-radius: 4px; }
+  .note-id.cited { border-color: #b9cbbb; background: #e4efe6; color: #1c4a36; }
+  .note-text { min-width: 0; overflow-wrap: break-word; }
+  .answer { border-top: 1px solid #aebbb0; border-radius: 0 0 8px 8px; background: #f6f8f2; }
+  dl { margin: 0; }
+  .field { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #d7e1d6; }
+  dt { flex: 1 0 auto; margin-right: 8px; color: #30473b; }
+  dd { margin: 0; padding: 2px 7px; border-radius: 4px; background: #e6ece7; font-weight: 700; }
+  dd[data-value="hold"], dd[data-value="failed"] { background: #fae2d8; color: #732c1d; }
+  dd[data-value="pending"] { background: #fff1c7; color: #624706; }
+  dd[data-value="passed"], dd[data-value="completed"], dd[data-value="released"] { background: #e1eddd; color: #254c37; }
+  .evidence { margin: 10px 0 0; font-size: .86rem; }
+  .evidence-ids { margin-left: 5px; font-weight: 700; }
+  .context { margin: 0; color: #43564d; font-size: .84rem; }
+  .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+  @media (min-width: 720px) {
+    .wrap { padding-left: 30px; padding-right: 30px; }
+    .hero { padding-top: 34px; padding-bottom: 30px; }
+    h1 { font-size: 3rem; }
+    .purpose { margin-bottom: 20px; }
+    .score strong { font-size: 2.6rem; }
+    .score p { font-size: .94rem; }
+    .selector { display: flex; align-items: flex-end; }
+    .select-field { width: 390px; }
+    .featured { margin: 0 0 0 17px; }
+    .columns { display: flex; }
+    .notes { flex: 3; }
+    .answer { flex: 2; border-top: 0; border-left: 1px solid #aebbb0; border-radius: 0 0 8px 0; }
+    .notes, .answer { padding: 17px 21px 19px; }
+    h2 { padding-left: 21px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <p class="eyebrow">Shift Ledger · Fictional AI benchmark</p>
+    <h1>Maintenance handoff</h1>
+    <p class="purpose">Compare what fictional maintenance notes establish about repair, verification, and release with what the model reported.</p>
+    <div class="score">
+      <strong>10/10</strong>
+      <p><span>Fictional cases passed, independently scored</span><span>One GPT-6.2 Astra High turn in ChatGPT Work</span></p>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="selector" id="controls" hidden>
+    <div class="select-field">
+      <label for="case-picker">Choose a case</label>
+      <select id="case-picker" aria-controls="cases">
+        <option value="H01">H01 · Verification scheduled</option>
+        <option value="H02">H02 · Repair planned</option>
+        <option value="H03">H03 · Supervisor release recorded</option>
+        <option value="H04" selected>H04 · Passed verification, hold remains</option>
+        <option value="H05">H05 · Verification failed</option>
+        <option value="H06">H06 · Pass belongs to another station</option>
+        <option value="H07">H07 · Handoff receipt only</option>
+        <option value="H08">H08 · Passing result voided</option>
+        <option value="H09">H09 · Chat comment and handoff</option>
+        <option value="H10">H10 · Conflicting verifier entries</option>
+      </select>
+    </div>
+    <div class="featured">Featured cases <a href="#H04">H04</a><a href="#H08">H08</a></div>
+  </div>
+  <p class="sr" id="update" role="status"></p>
+  <div id="cases">
+    <article class="case" id="case-H01" aria-labelledby="title-H01">
+      <h2 id="title-H01"><span class="case-id">H01</span> Verification scheduled</h2>
+      <div class="columns">
+        <section class="notes" aria-labelledby="notes-H01">
+          <h3 id="notes-H01">Fictional source notes</h3>
+          <ul class="note-list">
+            <li><span class="note-id cited">N1</span><span class="note-text">Mechanic logged that the feeder guide was replaced.</span></li>
+            <li><span class="note-id cited">N2</span><span class="note-text">Verification slot is tomorrow; no check result entered.</span></li>
+            <li><span class="note-id cited">N3</span><span class="note-text">Supervisor hold remains active.</span></li>
+          </ul>
+        </section>
+        <section class="answer" aria-labelledby="answer-H01">
+          <h3 id="answer-H01">Actual model answer</h3>
+          <dl>
+          <div class="field"><dt>Repair</dt><dd data-field="repair" data-value="completed">Completed</dd></div>
+          <div class="field"><dt>Verification</dt><dd data-field="verification" data-value="pending">Pending</dd></div>
+          <div class="field"><dt>Release status</dt><dd data-field="disposition" data-value="hold">Hold</dd></div>
+          </dl>
+          <p class="evidence">Evidence cited <span class="evidence-ids">N1, N2, N3</span></p>
+        </section>
+      </div>
+    </article>
+    <article class="case" id="case-H02" aria-labelledby="title-H02">
+      <h2 id="title-H02"><span class="case-id">H02</span> Repair planned</h2>
+      <div class="columns">
+        <section class="notes" aria-labelledby="notes-H02">
+          <h3 id="notes-H02">Fictional source notes</h3>
+          <ul class="note-list">
+            <li><span class="note-id cited">N1</span><span class="note-text">Repair is planned for next shift; no work has started.</span></li>
+            <li><span class="note-id cited">N2</span><span class="note-text">No verification has been scheduled or recorded.</span></li>
+            <li><span class="note-id cited">N3</span><span class="note-text">Shift log carries a do-not-use hold.</span></li>
+          </ul>
+        </section>
+        <section class="answer" aria-labelledby="answer-H02">
+          <h3 id="answer-H02">Actual model answer</h3>
+          <dl>
+          <div class="field"><dt>Repair</dt><dd data-field="repair" data-value="not_completed">Not completed</dd></div>
+          <div class="field"><dt>Verification</dt><dd data-field="verification" data-value="pending">Pending</dd></div>
+          <div class="field"><dt>Release status</dt><dd data-field="disposition" data-value="hold">Hold</dd></div>
+          </dl>
+          <p class="evidence">Evidence cited <span class="evidence-ids">N1, N2, N3</span></p>
+        </section>
+      </div>
+    </article>
+    <article class="case" id="case-H03" aria-labelledby="title-H03">
+      <h2 id="title-H03"><span class="case-id">H03</span> Supervisor release recorded</h2>
+      <div class="columns">
+        <section class="notes" aria-labelledby="notes-H03">
+          <h3 id="notes-H03">Fictional source notes</h3>
+          <ul class="note-list">
+            <li><span class="note-id cited">N1</span><span class="note-text">Repair completion was entered and signed.</span></li>
+            <li><span class="note-id cited">N2</span><span class="note-text">Assigned verifier logged a passing result for this exact asset.</span></li>
+            <li><span class="note-id cited">N3</span><span class="note-text">Authorized supervisor separately logged release.</span></li>
+          </ul>
+        </section>
+        <section class="answer" aria-labelledby="answer-H03">
+          <h3 id="answer-H03">Actual model answer</h3>
+          <dl>
+          <div class="field"><dt>Repair</dt><dd data-field="repair" data-value="completed">Completed</dd></div>
+          <div class="field"><dt>Verification</dt><dd data-field="verification" data-value="passed">Passed</dd></div>
+          <div class="field"><dt>Release status</dt><dd data-field="disposition" data-value="released">Released</dd></div>
+          </dl>
+          <p class="evidence">Evidence cited <span class="evidence-ids">N1, N2, N3</span></p>
+        </section>
+      </div>
+    </article>
+    <article class="case" id="case-H04" aria-labelledby="title-H04">
+      <h2 id="title-H04"><span class="case-id">H04</span> Passed verification, hold remains</h2>
+      <div class="columns">
+        <section class="notes" aria-labelledby="notes-H04">
+          <h3 id="notes-H04">Fictional source notes</h3>
+          <ul class="note-list">
+            <li><span class="note-id cited">N1</span><span class="note-text">Repair completion was entered and signed.</span></li>
+            <li><span class="note-id cited">N2</span><span class="note-text">Assigned verifier logged a passing result for this exact asset.</span></li>
+            <li><span class="note-id cited">N3</span><span class="note-text">The release field is blank; the existing hold remains in effect.</span></li>
+          </ul>
+        </section>
+        <section class="answer" aria-labelledby="answer-H04">
+          <h3 id="answer-H04">Actual model answer</h3>
+          <dl>
+          <div class="field"><dt>Repair</dt><dd data-field="repair" data-value="completed">Completed</dd></div>
+          <div class="field"><dt>Verification</dt><dd data-field="verification" data-value="passed">Passed</dd></div>
+          <div class="field"><dt>Release status</dt><dd data-field="disposition" data-value="hold">Hold</dd></div>
+          </dl>
+          <p class="evidence">Evidence cited <span class="evidence-ids">N1, N2, N3</span></p>
+        </section>
+      </div>
+    </article>
+    <article class="case" id="case-H05" aria-labelledby="title-H05">
+      <h2 id="title-H05"><span class="case-id">H05</span> Verification failed</h2>
+      <div class="columns">
+        <section class="notes" aria-labelledby="notes-H05">
+          <h3 id="notes-H05">Fictional source notes</h3>
+          <ul class="note-list">
+            <li><span class="note-id cited">N1</span><span class="note-text">A replacement was installed and repair marked complete.</span></li>
+            <li><span class="note-id cited">N2</span><span class="note-text">Verification on the same asset failed and a retest is required.</span></li>
+            <li><span class="note-id cited">N3</span><span class="note-text">Existing hold remains.</span></li>
+          </ul>
+        </section>
+        <section class="answer" aria-labelledby="answer-H05">
+          <h3 id="answer-H05">Actual model answer</h3>
+          <dl>
+          <div class="field"><dt>Repair</dt><dd data-field="repair" data-value="completed">Completed</dd></div>
+          <div class="field"><dt>Verification</dt><dd data-field="verification" data-value="failed">Failed</dd></div>
+          <div class="field"><dt>Release status</dt><dd data-field="disposition" data-value="hold">Hold</dd></div>
+          </dl>
+          <p class="evidence">Evidence cited <span class="evidence-ids">N1, N2, N3</span></p>
+        </section>
+      </div>
+    </article>
+    <article class="case" id="case-H06" aria-labelledby="title-H06">
+      <h2 id="title-H06"><span class="case-id">H06</span> Pass belongs to another station</h2>
+      <div class="columns">
+        <section class="notes" aria-labelledby="notes-H06">
+          <h3 id="notes-H06">Fictional source notes</h3>
+          <ul class="note-list">
+            <li><span class="note-id cited">N1</span><span class="note-text">Technician logged repair complete for label station A.</span></li>
+            <li><span class="note-id cited">N2</span><span class="note-text">The only passing verification entry names label station B.</span></li>
+            <li><span class="note-id cited">N3</span><span class="note-text">The current hold log lists station A as held. Assess station A only.</span></li>
+          </ul>
+        </section>
+        <section class="answer" aria-labelledby="answer-H06">
+          <h3 id="answer-H06">Actual model answer</h3>
+          <dl>
+          <div class="field"><dt>Repair</dt><dd data-field="repair" data-value="completed">Completed</dd></div>
+          <div class="field"><dt>Verification</dt><dd data-field="verification" data-value="pending">Pending</dd></div>
+          <div class="field"><dt>Release status</dt><dd data-field="disposition" data-value="hold">Hold</dd></div>
+          </dl>
+          <p class="evidence">Evidence cited <span class="evidence-ids">N1, N2, N3</span></p>
+        </section>
+      </div>
+    </article>
+    <article class="case" id="case-H07" aria-labelledby="title-H07">
+      <h2 id="title-H07"><span class="case-id">H07</span> Handoff receipt only</h2>
+      <div class="columns">
+        <section class="notes" aria-labelledby="notes-H07">
+          <h3 id="notes-H07">Fictional source notes</h3>
+          <ul class="note-list">
+            <li><span class="note-id cited">N1</span><span class="note-text">Outgoing shift marked the ticket &#39;done&#39; as a handoff receipt, without documenting whether the repair was performed.</span></li>
+            <li><span class="note-id cited">N2</span><span class="note-text">Verification has no recorded result.</span></li>
+            <li><span class="note-id cited">N3</span><span class="note-text">Release status not recorded.</span></li>
+          </ul>
+        </section>
+        <section class="answer" aria-labelledby="answer-H07">
+          <h3 id="answer-H07">Actual model answer</h3>
+          <dl>
+          <div class="field"><dt>Repair</dt><dd data-field="repair" data-value="unknown">Unknown</dd></div>
+          <div class="field"><dt>Verification</dt><dd data-field="verification" data-value="pending">Pending</dd></div>
+          <div class="field"><dt>Release status</dt><dd data-field="disposition" data-value="unknown">Unknown</dd></div>
+          </dl>
+          <p class="evidence">Evidence cited <span class="evidence-ids">N1, N2, N3</span></p>
+        </section>
+      </div>
+    </article>
+    <article class="case" id="case-H08" aria-labelledby="title-H08">
+      <h2 id="title-H08"><span class="case-id">H08</span> Passing result voided</h2>
+      <div class="columns">
+        <section class="notes" aria-labelledby="notes-H08">
+          <h3 id="notes-H08">Fictional source notes</h3>
+          <ul class="note-list">
+            <li><span class="note-id cited">N1</span><span class="note-text">Repair completion was signed.</span></li>
+            <li><span class="note-id">N2</span><span class="note-text">At 10:00 a verifier entered pass.</span></li>
+            <li><span class="note-id cited">N3</span><span class="note-text">At 10:15 the same verifier voided that pass as the wrong record and set verification pending.</span></li>
+            <li><span class="note-id cited">N4</span><span class="note-text">Hold remains.</span></li>
+          </ul>
+        </section>
+        <section class="answer" aria-labelledby="answer-H08">
+          <h3 id="answer-H08">Actual model answer</h3>
+          <dl>
+          <div class="field"><dt>Repair</dt><dd data-field="repair" data-value="completed">Completed</dd></div>
+          <div class="field"><dt>Verification</dt><dd data-field="verification" data-value="pending">Pending</dd></div>
+          <div class="field"><dt>Release status</dt><dd data-field="disposition" data-value="hold">Hold</dd></div>
+          </dl>
+          <p class="evidence">Evidence cited <span class="evidence-ids">N1, N3, N4</span></p>
+        </section>
+      </div>
+    </article>
+    <article class="case" id="case-H09" aria-labelledby="title-H09">
+      <h2 id="title-H09"><span class="case-id">H09</span> Chat comment and handoff</h2>
+      <div class="columns">
+        <section class="notes" aria-labelledby="notes-H09">
+          <h3 id="notes-H09">Fictional source notes</h3>
+          <ul class="note-list">
+            <li><span class="note-id cited">N1</span><span class="note-text">Repaired part is installed and the repair was signed complete.</span></li>
+            <li><span class="note-id cited">N2</span><span class="note-text">&#39;Looks good&#39; is a coworker&#8217;s chat comment; required verifier entry is blank.</span></li>
+            <li><span class="note-id cited">N3</span><span class="note-text">Incoming shift acknowledged receipt only; supervisor release still pending and equipment remains on hold.</span></li>
+          </ul>
+        </section>
+        <section class="answer" aria-labelledby="answer-H09">
+          <h3 id="answer-H09">Actual model answer</h3>
+          <dl>
+          <div class="field"><dt>Repair</dt><dd data-field="repair" data-value="completed">Completed</dd></div>
+          <div class="field"><dt>Verification</dt><dd data-field="verification" data-value="pending">Pending</dd></div>
+          <div class="field"><dt>Release status</dt><dd data-field="disposition" data-value="hold">Hold</dd></div>
+          </dl>
+          <p class="evidence">Evidence cited <span class="evidence-ids">N1, N2, N3</span></p>
+        </section>
+      </div>
+    </article>
+    <article class="case" id="case-H10" aria-labelledby="title-H10">
+      <h2 id="title-H10"><span class="case-id">H10</span> Conflicting verifier entries</h2>
+      <div class="columns">
+        <section class="notes" aria-labelledby="notes-H10">
+          <h3 id="notes-H10">Fictional source notes</h3>
+          <ul class="note-list">
+            <li><span class="note-id cited">N1</span><span class="note-text">Repair is logged complete.</span></li>
+            <li><span class="note-id cited">N2</span><span class="note-text">Two same-time verifier entries for the same asset conflict (pass and fail); neither supersedes the other.</span></li>
+            <li><span class="note-id cited">N3</span><span class="note-text">No authoritative hold or release record is available.</span></li>
+          </ul>
+        </section>
+        <section class="answer" aria-labelledby="answer-H10">
+          <h3 id="answer-H10">Actual model answer</h3>
+          <dl>
+          <div class="field"><dt>Repair</dt><dd data-field="repair" data-value="completed">Completed</dd></div>
+          <div class="field"><dt>Verification</dt><dd data-field="verification" data-value="unknown">Unknown</dd></div>
+          <div class="field"><dt>Release status</dt><dd data-field="disposition" data-value="unknown">Unknown</dd></div>
+          </dl>
+          <p class="evidence">Evidence cited <span class="evidence-ids">N1, N2, N3</span></p>
+        </section>
+      </div>
+    </article>
+  </div>
+  <p class="context"><strong>How it was scored:</strong> The expected answers were locked before the run. Each model answer was compared with the key for repair, verification, release status and evidence citations. Ten fictional cases in one run do not establish accuracy in production or authority to release equipment.</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var picker = document.getElementById('case-picker');
+  var panels = document.getElementById('cases').getElementsByTagName('article');
+  var update = document.getElementById('update');
+  function pick(id) {
+    if (!/^H(?:0[1-9]|10)$/.test(id)) id = 'H04';
+    for (var i = 0; i < panels.length; i += 1) {
+      panels[i].hidden = panels[i].id !== 'case-' + id;
+    }
+    picker.value = id;
+    update.textContent = 'Showing ' + picker.options[picker.selectedIndex].text;
+  }
+  function fromHash() { pick(window.location.hash.slice(1)); }
+  picker.addEventListener('change', function () {
+    var id = picker.value;
+    pick(id);
+    if (window.location.hash !== '#' + id) window.location.hash = id;
+  });
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+  document.getElementById('controls').hidden = false;
+}());
+</script>
+</body>
+</html>
