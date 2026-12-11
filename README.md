@@ -6,6 +6,8 @@
 
 ## Try it
 
+**[Try the ten-case AI handoff benchmark](https://robbie0202.github.io/manufacturing-ai-showcase/ai-handoff-benchmark/).** Compare all ten fictional maintenance notes with the model’s actual answers. One independently scored run: 10/10.
+
 [Try Shift Ledger](https://robbie0202.github.io/manufacturing-ai-showcase/) in your browser. No account, package install or API key is needed.
 
 To run it offline, download the repository, unzip it and open **index.html**.
